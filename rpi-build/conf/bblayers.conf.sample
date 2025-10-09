@@ -4,14 +4,13 @@ BBPATH = "${TOPDIR}"
 BBFILES ?= ""
 
 BBLAYERS ?= " \
-  ${TOPDIR}/../poky/meta \
-  ${TOPDIR}/../poky/meta-poky \
-  ${TOPDIR}/../poky/meta-yocto-bsp \
-  ${TOPDIR}/../poky/meta-openembedded/meta-oe \
-  ${TOPDIR}/../poky/meta-openembedded/meta-python \
-  ${TOPDIR}/../poky/meta-openembedded/meta-networking \
-  ${TOPDIR}/../poky/meta-raspberrypi \
-  ${TOPDIR}/../poky/meta-qt6 \
-  ${TOPDIR}/../poky/meta-base \
-  ${TOPDIR}/../poky/meta-datalogger \
+  ${TOPDIR}/../sources/poky/meta \
+  ${TOPDIR}/../sources/poky/meta-poky \
+  ${TOPDIR}/../sources/poky/meta-yocto-bsp \
+  ${TOPDIR}/../sources/meta-openembedded/meta-oe \
+  ${TOPDIR}/../sources/meta-openembedded/meta-python \
+  ${TOPDIR}/../sources/meta-openembedded/meta-networking \
+  ${TOPDIR}/../sources/meta-raspberrypi \
+  ${TOPDIR}/../sources/meta-qt6 \
+  ${TOPDIR}/../sources/meta-datalogger \
 "

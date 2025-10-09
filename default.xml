@@ -5,26 +5,17 @@
   <remote name="oe"     fetch="git://git.openembedded.org/" />
   <remote name="github" fetch="https://github.com/" />
 
-  <!-- Default (chỉ dùng khi project không chỉ định remote/revision) -->
+  <!-- Default remote/revision when a project does not override them -->
   <default remote="github" revision="main" sync-j="4"/>
 
-  <!-- Poky (kirkstone) -->
-  <project name="poky" path="poky" remote="yocto" revision="kirkstone">
+  <!-- Core Yocto/OE layers -->
+  <project name="poky" path="sources/poky" remote="yocto" revision="kirkstone">
     <copyfile src="LICENSE" dest="LICENSE"/>
   </project>
+  <project name="meta-openembedded" path="sources/meta-openembedded" remote="oe" revision="kirkstone"/>
+  <project name="meta-raspberrypi" path="sources/meta-raspberrypi" remote="yocto" revision="kirkstone"/>
+  <project name="YoeDistro/meta-qt6" path="sources/meta-qt6" remote="github" revision="6.6"/>
 
-  <!-- OpenEmbedded (kirkstone) -->
-  <project name="meta-openembedded" path="poky/meta-openembedded" remote="oe" revision="kirkstone"/>
-
-  <!-- Raspberry Pi BSP (kirkstone) -->
-  <project name="meta-raspberrypi" path="poky/meta-raspberrypi" remote="yocto" revision="kirkstone"/>
-
-  <!-- Qt6 layer (6.6) từ YoeDistro -->
-  <project name="YoeDistro/meta-qt6" path="poky/meta-qt6" remote="github" revision="6.6"/>
-
-  <!-- Custom layers của bạn -->
-
-  <!-- Application layer & build-conf samples trong repo này -->
-  <project name="Nguyen1233/yocto_project" path="poky/meta-datalogger" remote="github" revision="main"/>
-  <project name="Nguyen1233/yocto_project" path="rpi-build"            remote="github" revision="main"/>
+  <!-- Application layer included from this repository -->
+  <project name="Nguyen1233/yocto_project" path="sources/meta-datalogger" remote="github" revision="main"/>
 </manifest>

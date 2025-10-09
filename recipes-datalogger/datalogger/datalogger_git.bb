@@ -1,12 +1,13 @@
-SUMMARY = "DataLogger application (Qt 6) for RS232/RS485/MQTT/CAN/..."
-HOMEPAGE = "git://github.com/bienxanh1901/DL_Device"
+SUMMARY = "DataLogger Qt 6 application for RS232/RS485/MQTT/CAN/..."
+HOMEPAGE = "https://github.com/bienxanh1901/DL_Device"
 LICENSE = "MIT"
-# Update this to the real license checksum from your repo
-LIC_FILES_CHKSUM = "file://LICENSE;md5=429bcb0d429bcb0d429bcb0d429bcb0d"
+LIC_FILES_CHKSUM = "file://COPYING.MIT;md5=cf0f35ce4bef51a10aa9486fea7d3858"
 
 PV = "1.0+git${SRCPV}"
 SRCREV = "${AUTOREV}"
-SRC_URI = "git://github.com/bienxanh1901/DL_Device.git;branch=dev_version;protocol=ssh"
+SRC_URI = "git://github.com/bienxanh1901/DL_Device.git;branch=dev_version;protocol=https \
+           file://datalogger.service \
+           file://COPYING.MIT"
 S = "${WORKDIR}/git"
 
 inherit qt6-cmake cmake pkgconfig systemd
@@ -32,11 +33,13 @@ SYSTEMD_AUTO_ENABLE = "enable"
 
 FILES:${PN} += " \
     ${systemd_unitdir}/system/datalogger.service \
+    ${datadir}/licenses/${PN}/COPYING.MIT \
 "
 
 do_install:append() {
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${WORKDIR}/datalogger.service ${D}${systemd_unitdir}/system/
+
+    install -d ${D}${datadir}/licenses/${PN}
+    install -m 0644 ${WORKDIR}/COPYING.MIT ${D}${datadir}/licenses/${PN}/
 }
-
-
