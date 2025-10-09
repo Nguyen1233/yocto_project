@@ -1,0 +1,13 @@
+[Unit]
+Description=DataLogger Qt6 Application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/datalogger
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

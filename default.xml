@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Upstream remotes -->
+  <remote name="yocto" fetch="git://git.yoctoproject.org/" />
+  <remote name="oe"     fetch="git://git.openembedded.org/" />
+  <remote name="github" fetch="https://github.com/" />
+
+  <!-- Default (chỉ dùng khi project không chỉ định remote/revision) -->
+  <default remote="github" revision="main" sync-j="4"/>
+
+  <!-- Poky (kirkstone) -->
+  <project name="poky" path="poky" remote="yocto" revision="kirkstone">
+    <copyfile src="LICENSE" dest="LICENSE"/>
+  </project>
+
+  <!-- OpenEmbedded (kirkstone) -->
+  <project name="meta-openembedded" path="poky/meta-openembedded" remote="oe" revision="kirkstone"/>
+
+  <!-- Raspberry Pi BSP (kirkstone) -->
+  <project name="meta-raspberrypi" path="poky/meta-raspberrypi" remote="yocto" revision="kirkstone"/>
+
+  <!-- Qt6 layer (6.6) từ YoeDistro -->
+  <project name="YoeDistro/meta-qt6" path="poky/meta-qt6" remote="github" revision="6.6"/>
+
+  <!-- Custom layers của bạn -->
+
+  <!-- Application layer & build-conf samples trong repo này -->
+  <project name="Nguyen1233/yocto_project" path="poky/meta-datalogger" remote="github" revision="main"/>
+  <project name="Nguyen1233/yocto_project" path="rpi-build"            remote="github" revision="main"/>
+</manifest>

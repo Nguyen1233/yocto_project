@@ -1,0 +1,31 @@
+# ============================================================
+# Yocto Build Config for Raspberry Pi 3 64-bit + Qt6 + SQLite
+# ============================================================
+
+MACHINE ??= "raspberrypi4-64"
+ENABLE_UART = "1"
+
+# Qt6 packages to include in image
+IMAGE_INSTALL:append = " \
+  qtbase \
+  qtbase-plugins \
+  qtserialport \
+  qtserialbus \
+  qtbase-tools \
+  sqlite3 \
+  qtmqtt \
+"
+
+# Enable Qt SQL (SQLite) and DBus support
+PACKAGECONFIG:append:pn-qtbase = " sql-sqlite dbus"
+
+# Default distro/image settings
+DISTRO ?= "poky"
+PACKAGE_CLASSES ?= "package_rpm"
+EXTRA_IMAGE_FEATURES ?= "debug-tweaks"
+USER_CLASSES ?= "buildstats image-mklibs image-prelink"
+PATCHRESOLVE = "noop"
+
+# Parallelism
+BB_NUMBER_THREADS ?= "4"
+PARALLEL_MAKE ?= "-j 4"
