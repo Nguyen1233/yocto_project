@@ -18,4 +18,7 @@
 
   <!-- Application layer included from this repository -->
   <project name="Nguyen1233/yocto_project" path="sources/meta-datalogger" remote="github" revision="main"/>
+
+  <!-- Application sources fetched alongside the layers -->
+  <project name="bienxanh1901/DL_Device" path="sources/DL_Device" remote="github" revision="dev_version"/>
 </manifest>

@@ -24,7 +24,7 @@ repo init -u https://github.com/Nguyen1233/yocto_project.git -m default.xml
 repo sync
 ```
 
-After `repo sync` the workspace will contain all upstream layers in `sources/` (poky, meta-openembedded, meta-raspberrypi, meta-qt6) and this repository cloned into `sources/meta-datalogger/`.
+After `repo sync` the workspace will contain all upstream layers in `sources/` (poky, meta-openembedded, meta-raspberrypi, meta-qt6), this repository cloned into `sources/meta-datalogger/`, and the application sources under `sources/DL_Device/`. The `datalogger` recipe will automatically reuse the local checkout if it is present, avoiding network fetches during the build.
 
 ## Creating a build directory
 
